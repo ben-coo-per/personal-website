@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Card from '../../components/Card.svelte';
+	import StorehouseCard from '../../components/StorehouseCard.svelte';
 	import { cmdkOpen } from '$lib/stores/ui';
 	import type { PageData } from './$types';
 
@@ -54,6 +55,10 @@
 			</div>
 		{/if}
 	</section>
+
+	{#if data.storehouse.length}
+		<StorehouseCard projects={data.storehouse} />
+	{/if}
 </div>
 
 <style>
