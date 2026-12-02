@@ -84,8 +84,7 @@
 			<h1 class="pg-hero__lockup">
 				<span class="pg-hero__head"> PIGEON turns time and place into a pattern </span>
 				<span class="pg-hero__sub">
-					If the pattern is in the frame, investigators and journalists can quickly find any other
-					capture of the same moment that includes a pattern.
+					Any footage that shows the pattern becomes searchable by time and place.
 				</span>
 			</h1>
 			<!-- the angled V2 render: the face and the embossed PIGEON both read -->
