@@ -19,7 +19,7 @@
 	// the product, the live pattern, the field test, the prototyping, the close.
 
 	const pillar = (id: string) => pillars.find((p) => p.id === id)!;
-	// The decoder demo is a slow screen recording: play it at 3x by default (the
+	// The decoder demo is a slow screen recording: play it at 4x by default (the
 	// viewer can still change it from the controls). defaultPlaybackRate survives loads.
 	const playAt = (video: HTMLVideoElement, rate: number) => {
 		video.defaultPlaybackRate = rate;
@@ -134,7 +134,7 @@
 	<section class="pg-wrap pg-demo">
 		<!-- svelte-ignore a11y_media_has_caption -->
 		<video
-			use:playAt={3}
+			use:playAt={4}
 			src={asset('decode-demo.mp4')}
 			poster={asset('decode-demo-poster.webp')}
 			controls
@@ -282,6 +282,11 @@
 		max-width: 1280px;
 	}
 	/* not clickable: the site's lightbox cursor rule doesn't know about data-no-lightbox */
+	/* the demo's play overlay: no running time under the button (it plays at 4x, so the
+	   clip's real length would mislead) */
+	.pg-demo :global(.video-player__time) {
+		display: none;
+	}
 	.pg-hero__render :global(img) {
 		cursor: auto;
 	}

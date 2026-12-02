@@ -40,9 +40,23 @@
 		pending = null;
 		seek(t);
 	};
+	// The playhead eases toward the scroll position each frame instead of jumping to it,
+	// so coarse wheel steps glide. (The clip is encoded with every frame a keyframe, so
+	// each seek is a single decode.)
+	let shown = 0;
+	let raf = 0;
+	const follow = () => {
+		const d = scrub - shown;
+		shown = Math.abs(d) < 0.0005 ? scrub : shown + d * 0.2;
+		seek(shown);
+		raf = Math.abs(scrub - shown) > 0 ? requestAnimationFrame(follow) : 0;
+	};
 	$effect(() => {
-		if (!still) seek(scrub);
+		void scrub;
+		if (still || raf) return;
+		raf = requestAnimationFrame(follow);
 	});
+	$effect(() => () => cancelAnimationFrame(raf));
 </script>
 
 <section class="sc" class:is-still={still} aria-label="The PIGEON hardware">
