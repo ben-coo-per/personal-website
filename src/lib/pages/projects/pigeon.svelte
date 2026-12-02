@@ -82,7 +82,7 @@
 		<a class="pg-hero__back" href="/projects">← projects</a>
 		<div class="pg-hero__foot">
 			<h1 class="pg-hero__lockup">
-				<span class="pg-hero__head"> PIGEON turns time and place into a pattern </span>
+				<span class="pg-hero__head"> PIGEON turns where you are into a pattern </span>
 				<span class="pg-hero__sub">
 					Any footage that shows the pattern becomes searchable by time and place.
 				</span>
