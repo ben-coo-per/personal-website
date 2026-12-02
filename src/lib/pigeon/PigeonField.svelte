@@ -15,7 +15,14 @@
 	import { MultitruchetEngine, type EngineOptions } from './multitruchet';
 	import maskUrl from './assets/pigeon-mask.mp4';
 
-	let { class: klass = '' }: { class?: string } = $props();
+	// birdColor: the pigeon's fill; birdWeight: its line weight (the background's is 0.25);
+	// birdSpeed: playback rate of the flight. Defaults match the deck.
+	let {
+		class: klass = '',
+		birdColor = '#1a0509',
+		birdWeight = 0.1,
+		birdSpeed = 1
+	}: { class?: string; birdColor?: string; birdWeight?: number; birdSpeed?: number } = $props();
 
 	let canvas: HTMLCanvasElement;
 
@@ -28,6 +35,8 @@
 		video.loop = true;
 		video.playsInline = true;
 		video.preload = 'auto';
+		video.defaultPlaybackRate = birdSpeed;
+		video.playbackRate = birdSpeed;
 		video.setAttribute('muted', '');
 		video.setAttribute('playsinline', '');
 		video.setAttribute('aria-hidden', 'true');
@@ -48,12 +57,12 @@
 			seeds: [7, 42, 99, 420, 1337],
 			fps: 30,
 			dprCap: 1.5,
-			layers: [{ type: 'image', image: video, color: '#1a0509' }],
+			layers: [{ type: 'image', image: video, color: birdColor }],
 			maskReveal: 1,
 			maskRevealStyle: 'fizzle',
 			imageFit: 'cover',
 			bgLineWeight: 0.25,
-			textLineWeight: 0.1
+			textLineWeight: birdWeight
 		});
 
 		const engine = new MultitruchetEngine(canvas, options());
