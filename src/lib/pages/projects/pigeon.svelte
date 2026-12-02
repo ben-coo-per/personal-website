@@ -19,6 +19,13 @@
 	// the product, the live pattern, the field test, the prototyping, the close.
 
 	const pillar = (id: string) => pillars.find((p) => p.id === id)!;
+	// The decoder demo is a slow screen recording: play it at 3x by default (the
+	// viewer can still change it from the controls). defaultPlaybackRate survives loads.
+	const playAt = (video: HTMLVideoElement, rate: number) => {
+		video.defaultPlaybackRate = rate;
+		video.playbackRate = rate;
+	};
+
 	const hardware = pillar('hardware');
 	const patternPillar = pillar('pattern');
 
@@ -75,16 +82,14 @@
 		<a class="pg-hero__back" href="/projects">← projects</a>
 		<div class="pg-hero__foot">
 			<h1 class="pg-hero__lockup">
-				<span class="pg-hero__head">
-					PIGEON is a small marker that encodes its time and place into a pattern
-				</span>
+				<span class="pg-hero__head"> PIGEON turns time and place into a pattern </span>
 				<span class="pg-hero__sub">
 					If the pattern is in the frame, investigators and journalists can quickly find any other
 					capture of the same moment that includes a pattern.
 				</span>
 			</h1>
 			<!-- the angled V2 render: the face and the embossed PIGEON both read -->
-			<figure class="pg-hero__render">
+			<figure class="pg-hero__render" data-no-lightbox>
 				<img src={asset('v2-hero.webp')} alt="Render of the PIGEON marker" fetchpriority="high" />
 			</figure>
 		</div>
@@ -129,6 +134,7 @@
 	<section class="pg-wrap pg-demo">
 		<!-- svelte-ignore a11y_media_has_caption -->
 		<video
+			use:playAt={3}
 			src={asset('decode-demo.mp4')}
 			poster={asset('decode-demo-poster.webp')}
 			controls
@@ -274,6 +280,10 @@
 		flex-direction: column;
 		gap: 18px;
 		max-width: 1280px;
+	}
+	/* not clickable: the site's lightbox cursor rule doesn't know about data-no-lightbox */
+	.pg-hero__render :global(img) {
+		cursor: auto;
 	}
 	.pg-hero__render {
 		flex: none;
