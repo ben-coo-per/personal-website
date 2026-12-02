@@ -3,7 +3,9 @@
 	 * The verification process as one row of bars. Scrolling through the pinned section
 	 * collapses Where, When and Other angles into a single PIGEON bar and shortens Sync,
 	 * so the whole timeline visibly gets shorter (14.5 units of bar down to 7.2, about half).
-	 * A third stop then fades the value line into the half of the row that was freed. Ported from
+	 * The first view's line runs across the top of the bars; once they have collapsed it
+	 * fades out and the second view's line fades into the half of the row that was freed.
+	 * Ported from
 	 * docs/pigeon-handover/reference/process-visual.html: one progress value drives it all.
 	 *
 	 * Reduced motion and the static copies (storehouse panel, PDF) get no pin and no
@@ -20,26 +22,21 @@
 		{ label: 'When', w: 2.5, kind: 'slow' },
 		{ label: 'Other angles', w: 2.5, kind: 'slow' }
 	];
-	const before = 'Verifying a single video takes an investigator through eight manual steps.';
-	const after = 'A marker in the frame replaces three of them with one lookup.';
-	const gain = 'Halving the time it takes to corroborate evidence.';
+	const first = 'Placing one video in time and space can take hours.';
+	const second = 'PIGEON in the frame turns those hours into one lookup.';
 
 	let raw = $state(0);
 	let still = $state(false);
 	$effect(() => {
 		still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 	});
-	// Three stops: the before state holds, the bars collapse, then the value line fades in.
+	// Three stops: the first view holds, the bars collapse, then the second view's line.
 	const p = $derived(still ? 0 : span(raw, 0.1, 0.55));
-	const swapped = $derived(p > 0.5);
 	const g = $derived(still ? 0 : smooth(span(raw, 0.66, 0.8)));
 </script>
 
-{#snippet timeline(p: number, swapped: boolean, g: number)}
-	<p class="pt__line">
-		<span class:is-on={!swapped} aria-hidden={swapped}>{before}</span>
-		<span class:is-on={swapped} aria-hidden={!swapped}>{after}</span>
-	</p>
+{#snippet timeline(p: number, g: number)}
+	<p class="pt__line" style:opacity={1 - g} aria-hidden={g >= 0.5}>{first}</p>
 	<!-- the rule under the bars keeps the original length, so the saved time stays visible -->
 	<div class="pt__bars" style:--p={p}>
 		{#each bars as b (b.label)}
@@ -49,14 +46,14 @@
 		<div class="pt__seg is-sync"><div>Sync</div></div>
 		<div class="pt__seg is-last"><div>Reconstruct</div></div>
 		<div class="pt__seg is-rest" aria-hidden="true"></div>
-		<p class="pt__gain" style:opacity={g} aria-hidden={g < 0.5}>{gain}</p>
+		<p class="pt__gain" style:opacity={g} aria-hidden={g < 0.5}>{second}</p>
 	</div>
 {/snippet}
 
 <section class="pt" use:progress={{ onchange: (v) => (raw = v) }}>
 	<div class="pt__pin">
-		<div class="pt__state">{@render timeline(p, swapped, g)}</div>
-		<div class="pt__state pt__after" aria-hidden="true">{@render timeline(1, true, 1)}</div>
+		<div class="pt__state">{@render timeline(p, g)}</div>
+		<div class="pt__state pt__after" aria-hidden="true">{@render timeline(1, 1)}</div>
 	</div>
 </section>
 
@@ -83,15 +80,15 @@
 	.pt__state {
 		display: flex;
 		flex-direction: column;
-		gap: clamp(40px, 7vh, 72px);
+		gap: clamp(20px, 3vh, 32px);
 	}
 	.pt__after {
 		display: none;
 	}
 
-	/* Both sentences share one cell, so the block keeps the height of the longer one. */
+	/* The first view's line spans the full row, sitting on top of the bars. */
 	.pt__line {
-		display: grid;
+		margin: 0;
 		font-family: var(--font-display);
 		font-stretch: 112%;
 		font-weight: 800;
@@ -100,16 +97,7 @@
 		letter-spacing: 0.01em;
 		text-transform: uppercase;
 		color: var(--color-white);
-	}
-	.pt__line span {
-		grid-area: 1 / 1;
-		max-width: 24ch;
 		text-wrap: balance;
-		opacity: 0;
-		transition: opacity 0.3s ease;
-	}
-	.pt__line span.is-on {
-		opacity: 1;
 	}
 
 	.pt__bars {
