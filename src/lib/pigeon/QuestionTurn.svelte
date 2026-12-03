@@ -24,12 +24,11 @@
 			<p class="qt__lead">Real, unedited footage can still be misleading.</p>
 		</div>
 		<div class="qt__beat" class:is-on={beat === 1}>
-			<p class="pg-turn__setup">Tools are getting good at answering</p>
-			<p class="pg-turn__q">“Is this image real?”</p>
+			<p class="pg-turn__setup">Tools are getting good at answering if an image is real.</p>
 		</div>
 		<div class="qt__beat" class:is-on={beat === 2}>
-			<p class="pg-turn__setup">Answering</p>
-			<p class="pg-turn__q">“What else captured this moment?”</p>
+			<p class="pg-turn__setup">But finding</p>
+			<p class="pg-turn__q">corroborating evidence</p>
 			<p class="pg-turn__setup">is still done by hand.</p>
 		</div>
 	</div>
