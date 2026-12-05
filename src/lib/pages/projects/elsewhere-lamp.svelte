@@ -109,6 +109,22 @@
 		{ file: 'gallery-51.jpg', alt: 'Line render of the window base: a ring of window-shaped flutes', col: '5 / span 4', ink: true },
 		{ file: 'gallery-52.jpg', alt: 'Line render of the window base from the side', col: '9 / span 4', shift: 60, ink: true }
 	];
+
+	// Nov 28–30: the shell off the printer, then cut from aluminium.
+	const prototypes: typeof process = [
+		{ file: 'gallery-53.jpg', alt: 'A table of white 3D-printed prototypes: dodecahedron shells in four sizes, loose pentagonal panels, crate panels, a base and a stand', col: '1 / span 8', wide: true },
+		{ file: 'gallery-54.jpg', alt: 'Four half-shells in milled aluminium, their pentagonal panels folded up into open bowls', col: '1 / span 7', wide: true },
+		{ file: 'gallery-55.jpg', alt: 'The aluminium shell closed up around a white printed core', col: '9 / span 4', shift: 100 }
+	];
+
+	// Dec 4: diffuser fabric swatches held over the lit shell. One strip, kept together.
+	const fabrics: { file: string; label: string }[] = [
+		{ file: 'video-3.mp4', label: 'Fabric test 1: a diffuser swatch held over the lit shell in the dark' },
+		{ file: 'video-4.mp4', label: 'Fabric test 2: a diffuser swatch held over the lit shell in the dark' },
+		{ file: 'video-5.mp4', label: 'Fabric test 3: a diffuser swatch held over the lit shell in the dark' },
+		{ file: 'video-6.mp4', label: 'Fabric test 4: a diffuser swatch held over the lit shell in the dark' },
+		{ file: 'video-7.mp4', label: 'Fabric test 5: a diffuser swatch held over the lit shell in the dark' }
+	];
 </script>
 
 <p class="wip-note">
@@ -191,6 +207,16 @@
 <Mosaic>
 	{@render cells(windowBase)}
 </Mosaic>
+
+<Mosaic>
+	{@render cells(prototypes)}
+</Mosaic>
+
+<MediaGrid cols={5} aspect="1/1">
+	{#each fabrics as { file, label } (file)}
+		<Clip src={asset(file)} autoplay {label} />
+	{/each}
+</MediaGrid>
 
 <MediaStack spacious>
 	<WipVeil
