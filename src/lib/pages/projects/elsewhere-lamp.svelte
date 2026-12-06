@@ -125,6 +125,12 @@
 		{ file: 'video-6.mp4', label: 'Fabric test 4: a diffuser swatch held over the lit shell in the dark' },
 		{ file: 'video-7.mp4', label: 'Fabric test 5: a diffuser swatch held over the lit shell in the dark' }
 	];
+
+	// Dec 5: the shaft test rig, and a crate panel dome on the aluminium shell.
+	const mechanism: typeof process = [
+		{ file: 'gallery-56.jpg', alt: 'A printed test rig: a steel shaft standing in a finned post, carrying a cup marked A, with a second cup marked B beside it', col: '2 / span 4' },
+		{ file: 'gallery-57.jpg', alt: 'A printed honeycomb crate dome held against one face of the aluminium shell', col: '7 / span 5', shift: 100 }
+	];
 </script>
 
 <p class="wip-note">
@@ -217,6 +223,10 @@
 		<Clip src={asset(file)} autoplay {label} />
 	{/each}
 </MediaGrid>
+
+<Mosaic>
+	{@render cells(mechanism)}
+</Mosaic>
 
 <MediaStack spacious>
 	<WipVeil
