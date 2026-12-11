@@ -313,7 +313,8 @@
 </script>
 
 {#if isOpen}
-	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<!-- Clicking the scrim is a mouse shortcut; Escape (window keydown) is the keyboard path. -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
 	<div
 		class="scrim"
 		onclick={(e) => {
