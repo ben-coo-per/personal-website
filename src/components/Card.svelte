@@ -29,6 +29,11 @@
 		project.wip ? 'work in progress' : project.isRestricted ? 'confidential' : ''
 	);
 
+	// Always rendered, so every card reserves the same two lines of blurb.
+	const blurb = $derived(
+		project.subtitle || project.mainDescription || (project.wip ? 'Full write-up coming soon.' : '')
+	);
+
 	function navigate() {
 		window.location.href = `/projects/${project.slug}`;
 	}
@@ -69,11 +74,7 @@
 				<span class="year-right">{year}</span>
 			</div>
 			<h3>{project.title ?? 'Untitled'} <span class="arrow">↗</span></h3>
-			{#if project.subtitle || project.mainDescription}
-				<p>{project.subtitle ?? project.mainDescription}</p>
-			{:else if project.wip}
-				<p>Full write-up coming soon.</p>
-			{/if}
+			<p>{blurb}</p>
 		</div>
 	</a>
 </div>
@@ -82,7 +83,8 @@
 	/* Perspective for the tilt action. The hover lift lives here too, so it doesn't
 	   fight the inline rotateX/rotateY the action writes on .card. */
 	.tilt-wrap {
-		display: block;
+		display: flex;
+		flex-direction: column;
 		perspective: 800px;
 		transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
@@ -92,7 +94,9 @@
 	}
 
 	.card {
-		display: block;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
 		border: 1px solid var(--rule);
 		background: rgba(17, 17, 20, 0.5);
 		border-radius: var(--radius);
@@ -176,6 +180,7 @@
 	}
 
 	.body {
+		flex: 1;
 		padding: 16px 18px 18px;
 		display: flex;
 		flex-direction: column;
@@ -237,6 +242,13 @@
 		line-height: 1.45;
 		color: var(--ink-2);
 		max-width: 40ch;
+		/* Exactly two lines, whatever the copy: short blurbs keep the space, long ones clip. */
+		min-height: calc(2 * 1.45em);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 
 	/* ===== WORK IN PROGRESS ===== */
