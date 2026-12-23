@@ -89,6 +89,7 @@
 		class="card"
 		class:wip={project.wip}
 		class:patterned={patterned || swimming}
+		class:swimming
 		onpointerenter={enter}
 		onpointerleave={leave}
 		href="/projects/{project.slug}"
@@ -279,6 +280,18 @@
 	.card:hover :global(.thumb .dither-media[data-loaded='true'] .dither-media__img) {
 		opacity: 1;
 		transition: opacity 0.3s ease-out;
+	}
+
+	/* Fish pass behind the device, so it is dimmed without going see-through. */
+	.card.swimming :global(.thumb .dither-media[data-loaded='true'] .dither-media__img) {
+		opacity: 1;
+		filter: brightness(0.78);
+		transition: filter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 180ms;
+	}
+
+	.card.swimming:hover :global(.thumb .dither-media[data-loaded='true'] .dither-media__img) {
+		filter: none;
+		transition: filter 0.3s ease-out;
 	}
 
 	.card :global(.thumb .octopus) {

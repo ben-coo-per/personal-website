@@ -111,7 +111,7 @@
 		font-family: var(--font-sans);
 		font-weight: 500;
 		font-size: clamp(34px, 4.6vw, 96px);
-		line-height: 1.02;
+		line-height: 1.06;
 		letter-spacing: -0.035em;
 		text-wrap: balance;
 	}
