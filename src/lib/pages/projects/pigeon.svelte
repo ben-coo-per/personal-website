@@ -86,7 +86,7 @@
 			<div class="pg-head__text">
 				<h1 class="pg-head__title">
 					<span class="pg-head__name">PIGEON</span>
-					<span class="pg-head__pitch">turns where you are into a pattern</span>
+					<span class="pg-head__pitch">Turns where you are into a pattern</span>
 				</h1>
 				<div class="pg-head__foot">
 					<span class="pg-head__year">2026</span>
@@ -302,7 +302,7 @@
 		font-family: var(--font-sans);
 		font-weight: 500;
 		font-size: clamp(34px, 4.6vw, 96px);
-		line-height: 1.02;
+		line-height: 1.06;
 		letter-spacing: -0.035em;
 		text-wrap: balance;
 	}
