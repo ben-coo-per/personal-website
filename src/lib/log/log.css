@@ -1188,6 +1188,20 @@
 	line-height: 1.4;
 }
 
+/* A section opening in two columns: the heading on the left, its text on the right,
+   so the words span the same width as the pictures under them. */
+.article-body .duo.section {
+	align-items: start;
+	gap: clamp(28px, 6vw, 96px);
+	margin: clamp(56px, 7vw, 104px) 0 clamp(28px, 3vw, 44px);
+}
+
+/* A lede on its own takes both columns, held to a readable line. */
+.article-body .duo.intro > .lede:only-child {
+	grid-column: 1 / -1;
+	max-width: 34em;
+}
+
 @container article (max-width: 720px) {
 	.article-body .duo {
 		grid-template-columns: 1fr;

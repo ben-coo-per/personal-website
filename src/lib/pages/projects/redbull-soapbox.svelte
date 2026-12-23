@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { FreeformPageProps } from '.';
-	import { Clip, Duo, Figure, FullBleed, MediaGrid } from '$lib/log';
+	import { Clip, Duo, Figure, MediaGrid } from '$lib/log';
 
 	let { asset }: FreeformPageProps = $props();
 
@@ -53,31 +53,24 @@
 	];
 </script>
 
-<!-- The opening runs the width of the page, so the header and the film below it aren't
-     split by a narrow column. -->
+<!-- Text runs the width of the page in two columns, like the pictures, rather than in a
+     narrow centred column between them. -->
 <Duo class="intro">
 <p class="lede">
 	Earlier this year, three of my coursemates and I applied to the London Red Bull Soapbox Race with
 	a sketch of a giant Henry Hoover - and somehow got accepted. That left us with a fun problem:
 	build a race-worthy soapbox while all four of us were in the thick of our Master's theses.
 </p>
-
-<p>
-	We chose Henry because he's a British icon, he's roughly the right shape for a soapbox, and, most
-	importantly, our driver's name was Henry, copilot was me (Ben) and we thought it was a good bit
-	to call the car "Benry".
-</p>
 </Duo>
 
-<FullBleed>
-	<Clip
-		src={asset('run.mp4')}
-		poster={asset('gallery-31.jpg')}
-		caption="The run down the hill"
-		label="Video of Henry racing down the Alexandra Palace course"
-	/>
-</FullBleed>
+<Clip
+	src={asset('run.mp4')}
+	poster={asset('gallery-31.jpg')}
+	caption="The run down the hill"
+	label="Video of Henry racing down the Alexandra Palace course"
+/>
 
+<Duo class="section">
 <h2>The chassis</h2>
 
 <p>
@@ -85,6 +78,7 @@
 	down the track - and worked on every part of the build alongside the team. All in, we probably
 	spent a couple of weeks of actual build time on it, spread between thesis deadlines and work.
 </p>
+</Duo>
 
 <MediaGrid cols={2} natural>
 	{#each chassisPair as { src, caption } (src)}
@@ -98,12 +92,14 @@
 	{/each}
 </MediaGrid>
 
+<Duo class="section">
 <h2>The Shell</h2>
 
 <p>
 	We built the shell with lots of cardboard panels wrapped around a PVC frame to give him his shape.
 	We then used a lot of red paint and a children's play tube to complete the look.
 </p>
+</Duo>
 
 <MediaGrid cols={2}>
 	{#each facePair as { src, caption } (src)}
@@ -117,9 +113,11 @@
 	{/each}
 </MediaGrid>
 
+<Duo class="section">
 <h2>Race day</h2>
 
 <p>For something we threw together in a month, Henry held up remarkably well on race day.</p>
+</Duo>
 
 <MediaGrid cols={3} dense>
 	{#each raceSheet as { src, caption } (src)}

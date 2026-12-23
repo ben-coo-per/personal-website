@@ -62,7 +62,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		/* Out of the page container to the viewport edges. No frame, no fill. */
 		width: 100vw;
-		margin: 10px 0 56px calc(50% - 50vw);
+		margin: 10px 0 clamp(48px, 5vw, 76px) calc(50% - 50vw);
+		/* A hairline and some air mark where the header ends and the write-up starts. */
+		padding-bottom: clamp(28px, 3vw, 44px);
+		border-bottom: 1px solid var(--rule);
 	}
 
 	.project-head.has-media {
@@ -75,7 +78,7 @@
 		justify-content: space-between;
 		gap: 48px;
 		/* The words keep the page's left edge. */
-		padding: 2px clamp(22px, 3vw, 48px) 2px
+		padding: clamp(14px, 1.6vw, 28px) clamp(22px, 3vw, 48px) 2px
 			max(var(--pad), calc(50vw - var(--maxw) / 2 + var(--pad)));
 	}
 
