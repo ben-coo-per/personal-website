@@ -469,6 +469,37 @@
 	margin-bottom: 0 !important;
 }
 
+/* …but not inside a scroller or grid, whose items are also `<p><img></p>`. */
+.article-body.project-body :where(.image-scroller, .media-grid) p:has(> :is(img, video, .dither-media, .video-player):only-child) {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* A picture or clip standing on its own never outgrows the screen: it is capped to the
+   viewport height, keeps its proportions, and sits centred when that makes it narrower
+   than the column. Grids, scrollers and figures size themselves. */
+.article-body.project-body {
+	--media-cap: calc(100vh - 140px);
+}
+
+.article-body.project-body > .dither-media[data-loaded='true'],
+.article-body.project-body p:has(> .video-player:only-child) > .video-player {
+	width: fit-content;
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.article-body.project-body > .dither-media[data-loaded='true'] .dither-media__img,
+.article-body.project-body p:has(> .video-player:only-child) > .video-player video,
+.article-body.project-body p:has(> video:only-child) > video {
+	width: auto;
+	max-width: 100%;
+	max-height: var(--media-cap);
+	margin-left: auto;
+	margin-right: auto;
+}
+
 /* The hero still sits right under the page header. */
 .article-body.project-body > :first-child {
 	margin-top: 0;
