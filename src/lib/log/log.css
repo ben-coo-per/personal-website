@@ -793,9 +793,10 @@
 	pointer-events: none;
 }
 
+/* In a panel the band runs to the panel's edges, through its side padding. */
 .article-body.in-panel .tone--dark::before {
-	left: 0;
-	width: 100%;
+	left: calc(-1 * var(--panel-pad, 0px));
+	width: calc(100% + 2 * var(--panel-pad, 0px));
 }
 
 .article-body .tone--dark > .media-stack.spacious:first-child {
@@ -1173,6 +1174,18 @@
 
 .article-body .duo > :where(figure, img, video, .dither-media) {
 	margin: 0;
+}
+
+/* An opening in two columns of text: the lede beside the paragraph that follows it. */
+.article-body .duo.intro {
+	align-items: start;
+	gap: clamp(28px, 6vw, 96px);
+	margin: 0 0 clamp(40px, 6vw, 88px);
+}
+
+.article-body .duo.intro > .lede {
+	font-size: clamp(19px, 1.9vw, 28px);
+	line-height: 1.4;
 }
 
 @container article (max-width: 720px) {
@@ -1752,11 +1765,7 @@ html:has(.pigeon) {
 
 .pigeon .pg-hero {
 	position: relative;
-	min-height: max(560px, calc(100svh - 64px));
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	padding: 24px var(--pg-gutter) clamp(28px, 5vw, 56px);
+	padding: 24px var(--pg-gutter) clamp(40px, 6vw, 80px);
 	isolation: isolate;
 }
 .pigeon .pg-hero > canvas {
@@ -1766,13 +1775,11 @@ html:has(.pigeon) {
 .article-body:not(.in-panel) .pigeon .pg-hero {
 	--pg-nav: 72px;
 	margin-top: calc(-1 * var(--pg-nav));
-	padding-top: calc(24px + var(--pg-nav));
-	min-height: max(560px, 100svh);
+	padding-top: calc(16px + var(--pg-nav));
 }
 .article-body .pigeon .pg-hero__back {
-	position: absolute;
-	top: calc(20px + var(--pg-nav, 0px));
-	left: var(--pg-gutter);
+	display: inline-block;
+	margin-bottom: 14px;
 	border: 0;
 	font-family: var(--font-mono);
 	font-size: 12px;
@@ -3093,9 +3100,6 @@ html:has(.pigeon) {
 
 /* The storehouse panel and PDF export get this page as plain server HTML: none of
    the canvases or scroll effects run there. Show each beat's end state instead. */
-.in-panel .pigeon .pg-hero {
-	min-height: 360px;
-}
 .in-panel .pigeon .pg-reveal {
 	height: auto;
 }

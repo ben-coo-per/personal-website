@@ -613,24 +613,30 @@
 		color: #24121f;
 	}
 
-	.panel-col.expanded .on-hero-video .panel-head {
+	.panel-col .panel-inner.on-hero-video .panel-head {
 		background: transparent;
 		backdrop-filter: blur(14px);
 		-webkit-backdrop-filter: blur(14px);
 	}
 
+	/* Dark titles need a light pane behind them once the dark passage scrolls under. */
+	.panel-col .panel-inner.on-hero-video[data-hero-tone='dark'] .panel-head {
+		background: rgba(226, 208, 220, 0.55);
+	}
+
 	.panel-inner {
+		--panel-pad: 20px;
 		width: var(--desktop-panel-width);
-		padding: 18px 20px;
+		padding: 0 var(--panel-pad) 18px;
 		box-sizing: border-box;
 	}
 
 	.panel-col.expanded .panel-inner {
 		width: 100%;
-		padding-top: 0;
 	}
 
-	.panel-col.expanded .panel-head {
+	/* The title row stays pinned while the panel's content scrolls under it. */
+	.panel-col .panel-inner .panel-head {
 		position: sticky;
 		top: 0;
 		z-index: 3;
@@ -880,6 +886,7 @@
 		}
 
 		.accordion-inner {
+			--panel-pad: 6px;
 			padding: 18px 6px 18px 6px;
 			border-bottom: 1px solid var(--rule);
 		}

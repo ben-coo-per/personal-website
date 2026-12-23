@@ -5,6 +5,7 @@
 	import DitherMedia from './DitherMedia.svelte';
 	import Octopus from '$lib/ink/Octopus.svelte';
 	import { tilt } from '$lib/actions/tilt';
+	import { onMount, type Component } from 'svelte';
 
 	interface Props {
 		project: Project;
@@ -22,6 +23,44 @@
 
 	// INKER's picture is transparent and alive: it turns to follow the cursor.
 	const octopus = $derived(project.slug === 'inker');
+
+	// PIGEON's cut-out sits on its own truchet field: still at rest, morphing while
+	// the card is hovered. The engine is loaded on mount so other cards don't pay for it.
+	const patterned = $derived(project.slug === 'pigeon');
+	let Pattern: Component<Record<string, unknown>> | undefined = $state();
+	let hovered = $state(false);
+
+	// Visualizing Sound is two frame-matched loops: the sculpture on black, and the same
+	// shot with the room, faded over it like any other hover picture. Both hold a frame
+	// at rest and run together while the card is hovered.
+	const filmed = $derived(project.slug === 'gerfest');
+	const objectVideoUrl = $derived(filmed ? urlFor('card-object.mp4', project.slug).url() : null);
+	const roomVideoUrl = $derived(filmed ? urlFor('card-full.mp4', project.slug).url() : null);
+	let objectVideo: HTMLVideoElement | undefined = $state();
+	let roomVideo: HTMLVideoElement | undefined = $state();
+
+	function enter() {
+		hovered = true;
+		if (!objectVideo || !roomVideo) return;
+		objectVideo.currentTime = roomVideo.currentTime;
+		roomVideo.play().catch(() => {});
+		objectVideo.play().catch(() => {});
+	}
+
+	function leave() {
+		hovered = false;
+		if (!objectVideo || !roomVideo) return;
+		roomVideo.pause();
+		objectVideo.pause();
+		objectVideo.currentTime = roomVideo.currentTime;
+	}
+
+	onMount(() => {
+		if (!patterned) return;
+		import('$lib/pigeon/Multitruchet.svelte').then((m) => {
+			Pattern = m.default as unknown as Component<Record<string, unknown>>;
+		});
+	});
 
 	const year = $derived(projectYear(project));
 
@@ -43,6 +82,9 @@
 	<a
 		class="card"
 		class:wip={project.wip}
+		class:patterned
+		onpointerenter={enter}
+		onpointerleave={leave}
 		href="/projects/{project.slug}"
 		use:tilt={{ max: 7, ease: 0.12 }}
 		onclick={(e) => {
@@ -51,15 +93,58 @@
 		}}
 	>
 		<div class="thumb">
+			{#if Pattern}
+				<div class="thumb-pattern" aria-hidden="true">
+					<Pattern
+						preset="background"
+						bg="transparent"
+						fg="#000"
+						rootGrid={32}
+						maxDepth={0}
+						bgLineWeight={0.25}
+						seeds={[7, 42, 99, 420, 1337]}
+						transitionMs={2600}
+						holdMs={500}
+						fps={30}
+						dprCap={1.5}
+						animate={hovered}
+						resume
+					/>
+				</div>
+			{/if}
 			{#if octopus}
 				<Octopus poster={thumbUrl ?? undefined} alt={project.title ?? ''} />
+				<span class="corner">{year}</span>
+			{:else if filmed}
+				<video
+					bind:this={objectVideo}
+					class="thumb-video"
+					src={objectVideoUrl}
+					aria-label={project.title ?? ''}
+					muted
+					loop
+					playsinline
+					preload="auto"
+				></video>
 				<span class="corner">{year}</span>
 			{:else}
 				<DitherMedia src={thumbUrl} alt={project.title ?? ''} aspect="4/3" fill loading="lazy">
 					<span class="corner">{year}</span>
 				</DitherMedia>
 			{/if}
-			{#if hoverUrl}
+			{#if filmed}
+				<div class="thumb-hover" aria-hidden="true">
+					<video
+						bind:this={roomVideo}
+						class="thumb-video"
+						src={roomVideoUrl}
+						muted
+						loop
+						playsinline
+						preload="auto"
+					></video>
+				</div>
+			{:else if hoverUrl}
 				<div class="thumb-hover" aria-hidden="true">
 					<DitherMedia src={hoverUrl} alt="" aspect="4/3" fill loading="lazy" />
 				</div>
@@ -126,13 +211,42 @@
 		position: absolute;
 		inset: 0;
 		z-index: 1;
-		opacity: 0;
+		/* A faint ghost of the scene at rest, so a cut-out thumbnail isn't floating in a void. */
+		opacity: 0.2;
 		transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 		pointer-events: none;
 	}
 
 	.card:hover .thumb-hover {
 		opacity: 1;
+	}
+
+	.thumb-video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* The lit sculpture sits high in the render, above its dark stand: zoom in
+		   from the top so the glowing part lands in the middle of the card. */
+		transform: scale(1.4);
+		transform-origin: 50% 0;
+	}
+
+	/* The pattern sits under the picture, so the picture's own backing has to go. */
+	.thumb-pattern {
+		position: absolute;
+		inset: 0;
+		opacity: 0.4;
+		transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.card:hover .thumb-pattern {
+		opacity: 1;
+	}
+
+	.card.patterned :global(.thumb .dither-media) {
+		background: transparent;
 	}
 
 	.thumb::after {

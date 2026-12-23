@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { FreeformPageProps } from '.';
-	import { Clip, Figure, FullBleed, MediaGrid } from '$lib/log';
+	import { Clip, Duo, Figure, FullBleed, MediaGrid } from '$lib/log';
 
 	let { asset }: FreeformPageProps = $props();
 
@@ -53,6 +53,9 @@
 	];
 </script>
 
+<!-- The opening runs the width of the page, so the header and the film below it aren't
+     split by a narrow column. -->
+<Duo class="intro">
 <p class="lede">
 	Earlier this year, three of my coursemates and I applied to the London Red Bull Soapbox Race with
 	a sketch of a giant Henry Hoover - and somehow got accepted. That left us with a fun problem:
@@ -64,6 +67,7 @@
 	importantly, our driver's name was Henry, copilot was me (Ben) and we thought it was a good bit
 	to call the car "Benry".
 </p>
+</Duo>
 
 <FullBleed>
 	<Clip
