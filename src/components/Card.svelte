@@ -3,6 +3,7 @@
 	import type { Project } from '$lib/types';
 	import { projectYear } from '$lib/utils/format';
 	import DitherMedia from './DitherMedia.svelte';
+	import Swim from './Swim.svelte';
 	import Octopus from '$lib/ink/Octopus.svelte';
 	import { tilt } from '$lib/actions/tilt';
 	import { onMount, type Component } from 'svelte';
@@ -29,6 +30,11 @@
 	const patterned = $derived(project.slug === 'pigeon');
 	let Pattern: Component<Record<string, unknown>> | undefined = $state();
 	let hovered = $state(false);
+
+	// DropTest's device floats over a shoal of sketched fish: still at rest, swimming
+	// past while the card is hovered.
+	const swimming = $derived(project.slug === 'droptest');
+	const fishUrl = $derived(swimming ? urlFor('card-fish.png', project.slug).url() : null);
 
 	// Visualizing Sound is two frame-matched loops: the sculpture on black, and the same
 	// shot with the room, faded over it like any other hover picture. Both hold a frame
@@ -82,7 +88,7 @@
 	<a
 		class="card"
 		class:wip={project.wip}
-		class:patterned
+		class:patterned={patterned || swimming}
 		onpointerenter={enter}
 		onpointerleave={leave}
 		href="/projects/{project.slug}"
@@ -110,6 +116,11 @@
 						animate={hovered}
 						resume
 					/>
+				</div>
+			{/if}
+			{#if fishUrl}
+				<div class="thumb-pattern" aria-hidden="true">
+					<Swim src={fishUrl} ratio={2561 / 849} running={hovered} duration={40} />
 				</div>
 			{/if}
 			{#if octopus}

@@ -297,10 +297,11 @@
 		padding-left: var(--pg-gutter);
 	}
 	.pg-head__title {
-		margin: 0;
+		/* Sits in the middle of the space above the footer line, not pinned to the top. */
+		margin: auto 0;
 		font-family: var(--font-sans);
 		font-weight: 500;
-		font-size: clamp(32px, 3.7vw, 78px);
+		font-size: clamp(34px, 4.6vw, 96px);
 		line-height: 1.02;
 		letter-spacing: -0.035em;
 		text-wrap: balance;

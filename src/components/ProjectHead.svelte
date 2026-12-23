@@ -11,6 +11,7 @@
 	import { projectYear } from '$lib/utils/format';
 	import { urlFor } from '$lib/utils/image';
 	import DitherMedia from './DitherMedia.svelte';
+	import Swim from './Swim.svelte';
 
 	interface Props {
 		project: Project;
@@ -22,6 +23,11 @@
 	const picture = $derived(project.hoverImage ?? project.previewImage);
 	const src = $derived(picture ? urlFor(picture, project.slug).url() : null);
 
+	// DropTest: a taller cut of the card's shoal of fish swims behind the whole header, words included.
+	const fishUrl = $derived(
+		project.slug === 'droptest' ? urlFor('hero-fish.png', project.slug).url() : null
+	);
+
 	const links = $derived(
 		[
 			{ label: 'website', href: project.websiteUrl },
@@ -31,6 +37,11 @@
 </script>
 
 <header class="project-head" class:has-media={src}>
+	{#if fishUrl}
+		<div class="backdrop">
+			<Swim src={fishUrl} ratio={2561 / 1280} />
+		</div>
+	{/if}
 	<div class="text">
 		<h1>
 			<span class="name">{project.title}</span>
@@ -58,6 +69,8 @@
 
 <style>
 	.project-head {
+		position: relative;
+		isolation: isolate;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		/* Out of the page container to the viewport edges. No frame, no fill. */
@@ -72,6 +85,14 @@
 		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 	}
 
+	/* A moving backdrop runs behind both the words and the picture. */
+	.backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		opacity: 0.55;
+	}
+
 	.text {
 		display: flex;
 		flex-direction: column;
@@ -83,12 +104,13 @@
 	}
 
 	h1 {
-		margin: 0;
+		/* Sits in the middle of the space above the footer line, not pinned to the top. */
+		margin: auto 0;
 		/* The sans at a medium weight: the name and the pitch differ only in colour, so the
 		   letters need enough body for that contrast to carry. */
 		font-family: var(--font-sans);
 		font-weight: 500;
-		font-size: clamp(32px, 3.7vw, 78px);
+		font-size: clamp(34px, 4.6vw, 96px);
 		line-height: 1.02;
 		letter-spacing: -0.035em;
 		text-wrap: balance;
