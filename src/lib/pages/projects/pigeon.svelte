@@ -80,8 +80,8 @@
 	<!-- ───────────── 1. hero ───────────── -->
 	<section class="pg-hero">
 		<a class="pg-hero__back" href="/projects">← projects</a>
-		<!-- Same shape as the site's standard project header: name muted above the pitch,
-		     the short line parked at the bottom, the picture on the right. -->
+		<!-- Same shape and type as the site's standard project header (ProjectHead.svelte):
+		     name muted above the pitch, the year and one line at the bottom, the picture on the right. -->
 		<div class="pg-head">
 			<div class="pg-head__text">
 				<h1 class="pg-head__title">
@@ -280,23 +280,29 @@
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 		margin-inline: calc(-1 * var(--pg-gutter));
+		padding-bottom: clamp(28px, 3vw, 44px);
+		border-bottom: 1px solid var(--rule);
 	}
 	.pg-head__text {
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
 		gap: 48px;
-		padding: 2px clamp(22px, 3vw, 48px) 2px var(--pg-gutter);
+		/* The words keep the site's left edge, as on every other project page. */
+		padding: clamp(14px, 1.6vw, 28px) clamp(22px, 3vw, 48px) 2px
+			max(var(--pad), calc(50vw - var(--maxw) / 2 + var(--pad)));
+	}
+	/* In the storehouse panel there is no page edge to line up with. */
+	:global(.article-body.in-panel) .pg-head__text {
+		padding-left: var(--pg-gutter);
 	}
 	.pg-head__title {
 		margin: 0;
-		font-family: var(--font-display);
-		font-stretch: 112%;
-		font-weight: 800;
-		font-size: clamp(28px, 3.5vw, 72px);
-		line-height: 1;
-		letter-spacing: 0.01em;
-		text-transform: uppercase;
+		font-family: var(--font-sans);
+		font-weight: 500;
+		font-size: clamp(32px, 3.7vw, 78px);
+		line-height: 1.02;
+		letter-spacing: -0.035em;
 		text-wrap: balance;
 	}
 	.pg-head__name,
@@ -304,10 +310,10 @@
 		display: block;
 	}
 	.pg-head__name {
-		color: var(--color-gray-dark);
+		color: var(--ink-3);
 	}
 	.pg-head__pitch {
-		color: var(--color-white);
+		color: var(--ink);
 	}
 	.pg-head__foot {
 		display: flex;
@@ -315,19 +321,18 @@
 		gap: 12px;
 	}
 	.pg-head__year {
-		font-family: var(--font-mono);
+		font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 		font-size: 11px;
 		letter-spacing: 0.06em;
-		color: var(--color-gray-dark);
+		color: var(--ink-3);
 	}
 	.pg-head__sub {
 		margin: 0;
-		font-family: var(--font-mono);
-		font-weight: 400;
-		font-size: 14px;
-		line-height: 1.6;
-		color: var(--color-white);
-		max-width: 44ch;
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.45;
+		color: var(--ink-2);
+		max-width: 40ch;
 	}
 	.pg-head__media {
 		position: relative;

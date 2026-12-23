@@ -120,6 +120,7 @@
 					bind:this={objectVideo}
 					class="thumb-video"
 					src={objectVideoUrl}
+					poster={urlFor('card-object.jpg', project.slug).url()}
 					aria-label={project.title ?? ''}
 					muted
 					loop
@@ -138,6 +139,7 @@
 						bind:this={roomVideo}
 						class="thumb-video"
 						src={roomVideoUrl}
+						poster={urlFor('card-full.jpg', project.slug).url()}
 						muted
 						loop
 						playsinline
