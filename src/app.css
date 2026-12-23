@@ -6,9 +6,27 @@
 	font-weight: regular;
 }
 
+/* BC Grotesk: the site's body sans. One weight (regular) plus a true italic, so
+   heavier weights are synthesised by the browser. Source in ../BCGrotesk. */
+@font-face {
+	font-family: 'BC Grotesk';
+	src: url('/fonts/bcgrotesk/BCGrotesk-Regular.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'BC Grotesk';
+	src: url('/fonts/bcgrotesk/BCGrotesk-Italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+}
+
 @theme {
 	--color-custom-black: #0a0a0b;
-	--font-sans: 'Rubik', Arial, sans-serif;
+	--font-sans: 'BC Grotesk', Arial, sans-serif;
 	--font-display: 'Mondwest', sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }

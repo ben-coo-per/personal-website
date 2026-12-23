@@ -84,6 +84,8 @@
 		maskRevealStyle,
 		maskRevealJitter,
 		animate = false,
+		/** Pause/play instead of reset: hold the reached frame when `animate` goes off. */
+		resume,
 		seeds,
 		transitionMs,
 		holdMs,
@@ -132,6 +134,7 @@
 		maskRevealStyle?: MorphStyle;
 		maskRevealJitter?: number;
 		animate?: boolean;
+		resume?: boolean;
 		seeds?: number[];
 		transitionMs?: number;
 		holdMs?: number;
@@ -189,6 +192,7 @@
 		put('maskRevealStyle', maskRevealStyle);
 		put('maskRevealJitter', maskRevealJitter);
 		put('seeds', seeds);
+		put('resume', resume);
 		put('transitionMs', transitionMs);
 		put('holdMs', holdMs);
 		put('easing', easing);

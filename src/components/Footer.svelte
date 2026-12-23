@@ -7,10 +7,6 @@
 	<div class="inner">
 		<span>© {currentYear} Ben Cooper</span>
 		<div class="right">
-			<span>Rubik + Mondwest</span>
-			<span>|</span>
-			<span>SvelteKit</span>
-			<span>|</span>
 			<button onclick={() => cmdkOpen.set(true)}>⌘K</button>
 		</div>
 	</div>
@@ -56,8 +52,7 @@
 	}
 
 	@media (max-width: 700px) {
-		button,
-		.right > span:last-of-type {
+		button {
 			display: none;
 		}
 	}

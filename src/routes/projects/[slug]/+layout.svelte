@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { projectYear } from '$lib/utils/format';
+	import ProjectHead from '../../../components/ProjectHead.svelte';
 	import NextProjectCard from '../../../components/NextProjectCard.svelte';
 	import ProjectHeroVideo from '../../../components/ProjectHeroVideo.svelte';
 	import { projectAsset } from '$lib/utils/assets';
@@ -55,7 +56,10 @@
 		<a class="back" href="/projects">← projects</a>
 	{/if}
 
-	{#if project && !project.bareLayout}
+	{#if project && !project.bareLayout && !hero}
+		<ProjectHead {project} />
+	{:else if project && !project.bareLayout}
+		<!-- Over a hero video the title keeps its own full-screen treatment. -->
 		<div class="article-head">
 			<div class="eyebrow">{projectYear(project)}</div>
 			<h1>{project.title}</h1>

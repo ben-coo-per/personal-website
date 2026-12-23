@@ -26,7 +26,7 @@
 	<meta name="description" content="Creative developer, designer, and more. Explore my projects and blog." />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 	<!-- Open Graph -->
 	<meta property="og:title" content="Ben Cooper – Portfolio" />
 	<meta property="og:description" content="Creative developer, designer, and more. Explore my projects and blog." />

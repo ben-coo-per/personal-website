@@ -80,15 +80,23 @@
 	<!-- ───────────── 1. hero ───────────── -->
 	<section class="pg-hero">
 		<a class="pg-hero__back" href="/projects">← projects</a>
-		<div class="pg-hero__foot">
-			<h1 class="pg-hero__lockup">
-				<span class="pg-hero__head"> PIGEON turns where you are into a pattern </span>
-				<span class="pg-hero__sub">
-					Any footage that shows the pattern becomes searchable by time and place.
-				</span>
-			</h1>
+		<!-- Same shape as the site's standard project header: name muted above the pitch,
+		     the short line parked at the bottom, the picture on the right. -->
+		<div class="pg-head">
+			<div class="pg-head__text">
+				<h1 class="pg-head__title">
+					<span class="pg-head__name">PIGEON</span>
+					<span class="pg-head__pitch">turns where you are into a pattern</span>
+				</h1>
+				<div class="pg-head__foot">
+					<span class="pg-head__year">2026</span>
+					<p class="pg-head__sub">
+						Any footage that shows the pattern becomes searchable by time and place.
+					</p>
+				</div>
+			</div>
 			<!-- the angled V2 render: the face and the embossed PIGEON both read -->
-			<figure class="pg-hero__render" data-no-lightbox>
+			<figure class="pg-head__media" data-no-lightbox>
 				<img src={asset('v2-hero.webp')} alt="Render of the PIGEON marker" fetchpriority="high" />
 			</figure>
 		</div>
@@ -267,78 +275,111 @@
 		font-size: 12px;
 	}
 
-	/* 1. hero: the sentence is the title */
-	.pigeon :global(.pg-hero__foot) {
-		align-items: center;
-		flex-wrap: nowrap;
+	/* 1. hero: words left, the render right, edge to edge with no frame */
+	.pg-head {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		margin-inline: calc(-1 * var(--pg-gutter));
 	}
-	.pg-hero__lockup {
-		flex: 1 1 0;
-		min-width: 0;
+	.pg-head__text {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
-		max-width: 1280px;
+		justify-content: space-between;
+		gap: 48px;
+		padding: 2px clamp(22px, 3vw, 48px) 2px var(--pg-gutter);
 	}
-	/* not clickable: the site's lightbox cursor rule doesn't know about data-no-lightbox */
-	/* the demo's play overlay: no running time under the button (it plays at 4x, so the
-	   clip's real length would mislead) */
-	.pg-demo :global(.video-player__time) {
-		display: none;
-	}
-	.pg-hero__render :global(img) {
-		cursor: auto;
-	}
-	.pg-hero__render {
-		flex: none;
-		width: clamp(300px, 46vw, 760px);
+	.pg-head__title {
 		margin: 0;
+		font-family: var(--font-display);
+		font-stretch: 112%;
+		font-weight: 800;
+		font-size: clamp(28px, 3.5vw, 72px);
+		line-height: 1;
+		letter-spacing: 0.01em;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	.pg-head__name,
+	.pg-head__pitch {
+		display: block;
+	}
+	.pg-head__name {
+		color: var(--color-gray-dark);
+	}
+	.pg-head__pitch {
+		color: var(--color-white);
+	}
+	.pg-head__foot {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.pg-head__year {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		color: var(--color-gray-dark);
+	}
+	.pg-head__sub {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--color-white);
+		max-width: 44ch;
+	}
+	.pg-head__media {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 4 / 3;
+		min-height: 100%;
+		max-height: calc(100svh - 110px);
+		overflow: hidden;
 	}
 	/* a cut-out with real alpha: no placeholder box behind it */
-	.pg-hero__render :global(.dither-media) {
+	.pg-head__media :global(.dither-media) {
+		position: absolute;
+		inset: 0;
 		display: block;
+		height: 100%;
 		background: transparent;
 	}
-	.pg-hero__render img {
+	/* not clickable: the site's lightbox cursor rule doesn't know about data-no-lightbox */
+	.pg-head__media :global(img) {
+		cursor: auto;
+	}
+	.pg-head__media img {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
-		max-height: 82vh;
+		height: 100%;
 		object-fit: contain;
 		filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.6));
 		/* the render carries wide transparent margins: scale past them so the device
 		   itself, not the canvas, sets the size */
-		transform: scale(1.3);
-		transform-origin: 50% 55%;
+		transform: scale(1.15);
+		transform-origin: 50% 52%;
 	}
-	@media (max-width: 700px) {
-		.pigeon :global(.pg-hero__foot) {
-			flex-direction: column-reverse;
-			align-items: flex-start;
+	@media (max-width: 860px) {
+		.pg-head {
+			grid-template-columns: minmax(0, 1fr);
 		}
-		.pg-hero__render {
-			width: min(70vw, 320px);
-			align-self: center;
+		.pg-head__media {
+			order: -1;
+			min-height: 0;
+			max-height: none;
+		}
+		.pg-head__text {
+			gap: 28px;
+			padding: 24px var(--pg-gutter) 0;
 		}
 	}
-	.pg-hero__head {
-		font-family: var(--font-display);
-		font-stretch: 112%;
-		font-weight: 800;
-		font-size: clamp(28px, 3.7vw, 56px);
-		line-height: 1;
-		letter-spacing: 0.01em;
-		text-transform: uppercase;
-		color: var(--color-white);
-		max-width: 22ch;
-		text-wrap: balance;
-	}
-	.pg-hero__sub {
-		font-family: var(--font-mono);
-		font-weight: 400;
-		font-size: clamp(16px, 1.4vw, 19px);
-		line-height: 1.6;
-		color: var(--color-white);
-		max-width: 56ch;
+	/* the demo's play overlay: no running time under the button (it plays at 4x, so the
+	   clip's real length would mislead) */
+	.pg-demo :global(.video-player__time) {
+		display: none;
 	}
 
 	/* 2. the demo sits straight after the wrist shot */

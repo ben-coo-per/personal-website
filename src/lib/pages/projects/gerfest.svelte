@@ -19,8 +19,13 @@
 
 	// The piece at the festival, as the opener.
 	const opener: Cell[] = [
-		{ file: 'gerfest1.jpeg', alt: 'The sculpture lit up inside the festival tent', col: '1 / span 4' },
+		{ file: 'gerfest2.jpeg', alt: 'The sculpture glowing purple in the tent', col: '1 / span 4' },
 		{ file: 'zayna_and_ben.jpg', alt: 'Zayna and Ben in front of the sculpture', col: '5 / span 8', shift: 60, wide: true }
+	];
+
+	// The CAD model the build worked from.
+	const design: Cell[] = [
+		{ file: 'preview.png', alt: 'CAD model of the sculpture: 32 tubes spiralling around a central mount inside a hexagonal frame', col: '4 / span 6' }
 	];
 
 	// The drilling jig for the 32 holes, each 30 degrees from its neighbour.
@@ -72,7 +77,7 @@
 		{ file: 'gerfest3.mp4', clip: true, sound: true, alt: 'The sculpture responding to sound at the festival', col: '2 / span 3', shift: 40 },
 		{ file: 'something_funny.jpg', alt: 'Zayna and Ben laughing with visitors', col: '5 / span 8', shift: 80, wide: true },
 		{ file: 'wowedkid.jpg', alt: 'A wowed child in front of the sculpture', col: '1 / span 5' },
-		{ file: 'gerfest2.jpeg', alt: 'The sculpture glowing purple in the tent', col: '6 / span 3', shift: 100 },
+		{ file: 'gerfest1.jpeg', alt: 'Ben showing a child how the microphone drives the sculpture', col: '6 / span 3', shift: 100 },
 		{ file: 'ben_explaining2.jpg', alt: 'Ben talking visitors through the piece', col: '9 / span 4', shift: 40 }
 	];
 </script>
@@ -121,6 +126,8 @@
 	<a href="https://www.big-ideas.org/">the Big Ideas Organization</a> funded the creation of this
 	work.
 </p>
+
+{@render collage(design)}
 
 <p>
 	While working on the main mount that holds the lights, we needed to ensure that each hole was

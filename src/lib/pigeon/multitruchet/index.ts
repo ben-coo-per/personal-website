@@ -206,6 +206,12 @@ export interface EngineOptions extends Partial<RenderConfig> {
 	dprCap?: number;
 	/** Honour `prefers-reduced-motion: reduce` by rendering one static frame. */
 	respectReducedMotion?: boolean;
+	/**
+	 * Treat stop/start as pause/play: a stopped engine holds the frame it reached
+	 * (the first seed before it has ever run), and starting continues from there.
+	 * Off, a stopped engine shows `seed` and every start begins the cycle again.
+	 */
+	resume?: boolean;
 }
 
 const ENGINE_DEFAULTS = {
@@ -215,7 +221,8 @@ const ENGINE_DEFAULTS = {
 	easing: true,
 	fps: 0,
 	dprCap: 2,
-	respectReducedMotion: true
+	respectReducedMotion: true,
+	resume: false
 };
 
 function easeInOut(x: number): number {
@@ -237,6 +244,8 @@ export class MultitruchetEngine {
 	private startTs = 0;
 	private lastDraw = -Infinity;
 	private running = false;
+	/** How far into the seed cycle the loop has run, ms. Kept across stops for `resume`. */
+	private elapsed = 0;
 
 	constructor(canvas: HTMLCanvasElement, opts: EngineOptions = {}) {
 		this.canvas = canvas;
@@ -277,11 +286,12 @@ export class MultitruchetEngine {
 		}
 		if (this.running) return;
 		this.running = true;
-		this.startTs = now();
+		this.startTs = now() - (this.opts.resume ? this.elapsed : 0);
 		this.lastDraw = -Infinity;
 		const tick = () => {
 			if (!this.running) return;
-			this.renderAnimatedFrame(now() - this.startTs);
+			this.elapsed = now() - this.startTs;
+			this.renderAnimatedFrame(this.elapsed);
 			this.raf = requestAnimationFrame(tick);
 		};
 		this.raf = requestAnimationFrame(tick);
@@ -322,7 +332,8 @@ export class MultitruchetEngine {
 			'easing',
 			'fps',
 			'dprCap',
-			'respectReducedMotion'
+			'respectReducedMotion',
+			'resume'
 		]);
 		for (const k of Object.keys(o)) {
 			if (!engineKeys.has(k)) (render as Record<string, unknown>)[k] = (o as Record<string, unknown>)[k];
@@ -333,16 +344,23 @@ export class MultitruchetEngine {
 
 	private renderFrame(): void {
 		if (this.canvas.width === 0 || this.canvas.height === 0) return;
-		renderMultitruchet(this.ctx, this.baseConfig());
+		if (this.opts.resume && this.seeds().length >= 2) this.drawAt(this.elapsed);
+		else renderMultitruchet(this.ctx, this.baseConfig());
 	}
 
 	private renderAnimatedFrame(elapsed: number): void {
-		const { fps, transitionMs, holdMs, easing } = this.opts;
+		const { fps } = this.opts;
 		if (fps > 0) {
 			const minDelta = 1000 / fps;
 			if (elapsed - this.lastDraw < minDelta) return;
 			this.lastDraw = elapsed;
 		}
+		this.drawAt(elapsed);
+	}
+
+	/** Draw the morph as it stands `elapsed` ms into the seed cycle. */
+	private drawAt(elapsed: number): void {
+		const { transitionMs, holdMs, easing } = this.opts;
 		const seeds = this.seeds();
 		const period = transitionMs + holdMs;
 		const total = seeds.length * period;
