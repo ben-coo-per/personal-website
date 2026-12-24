@@ -42,6 +42,11 @@
 	const filmed = $derived(project.slug === 'gerfest');
 	const objectVideoUrl = $derived(filmed ? urlFor('card-object.mp4', project.slug).url() : null);
 	const roomVideoUrl = $derived(filmed ? urlFor('card-full.mp4', project.slug).url() : null);
+	// WILD's creature stands on the game's LCD: still at rest, growing again and turning
+	// while the card is hovered. Its picture stays underneath until the body has loaded.
+	const grown = $derived(project.slug === 'wild');
+	let Creature: Component<{ running?: boolean; alt?: string }> | undefined = $state();
+
 	let objectVideo: HTMLVideoElement | undefined = $state();
 	let roomVideo: HTMLVideoElement | undefined = $state();
 
@@ -62,6 +67,11 @@
 	}
 
 	onMount(() => {
+		if (grown) {
+			import('$lib/wild/CardBody.svelte').then((m) => {
+				Creature = m.default;
+			});
+		}
 		if (!patterned) return;
 		import('$lib/pigeon/Multitruchet.svelte').then((m) => {
 			Pattern = m.default as unknown as Component<Record<string, unknown>>;
@@ -144,6 +154,12 @@
 				<DitherMedia src={thumbUrl} alt={project.title ?? ''} aspect="4/3" fill loading="lazy">
 					<span class="corner">{year}</span>
 				</DitherMedia>
+				{#if Creature}
+					<div class="thumb-creature">
+						<Creature running={hovered} alt={project.title ?? ''} />
+					</div>
+					<span class="corner">{year}</span>
+				{/if}
 			{/if}
 			{#if filmed}
 				<div class="thumb-hover" aria-hidden="true">
@@ -292,6 +308,22 @@
 	.card.swimming:hover :global(.thumb .dither-media[data-loaded='true'] .dither-media__img) {
 		filter: none;
 		transition: filter 0.3s ease-out;
+	}
+
+	/* The screen covers the picture; only the creature on it is dimmed at rest. */
+	.thumb-creature {
+		position: absolute;
+		inset: 0;
+	}
+
+	.thumb-creature :global(canvas) {
+		opacity: 0.78;
+		transition: opacity 500ms cubic-bezier(0.2, 0.8, 0.2, 1) 180ms;
+	}
+
+	.card:hover .thumb-creature :global(canvas) {
+		opacity: 1;
+		transition: opacity 0.3s ease-out;
 	}
 
 	.card :global(.thumb .octopus) {

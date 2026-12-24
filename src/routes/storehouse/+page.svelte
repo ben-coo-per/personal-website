@@ -9,6 +9,7 @@
 	import { lazyVideo } from '$lib/actions/lazyVideo';
 	import { videoPlayers } from '$lib/actions/videoPlayers';
 	import { modelViewers } from '$lib/actions/modelViewers';
+	import { wildPage } from '$lib/actions/wildPage';
 	import { projectAsset } from '$lib/utils/assets';
 	import HeroVideoFill from '../../components/HeroVideoFill.svelte';
 
@@ -408,7 +409,7 @@
 						{#if panelLoading}
 							<p class="loading">loading…</p>
 						{:else if panelHtml}
-							<div class="article-body in-panel" use:ditherImages use:imageScrollers use:lightbox use:lazyVideo use:videoPlayers use:modelViewers>{@html panelHtml}</div>
+							<div class="article-body in-panel" use:ditherImages use:imageScrollers use:lightbox use:lazyVideo use:videoPlayers use:modelViewers use:wildPage>{@html panelHtml}</div>
 						{/if}
 					</div>
 				{/if}
@@ -430,7 +431,7 @@
 						onclick={() => openProject(project)}
 						type="button"
 					>
-						<span class="cell-date">{formatDate(project.date)}</span>
+						<span class="cell-date">{project.ongoing ? 'Ongoing' : formatDate(project.date)}</span>
 						<span class="cell-title">{project.title ?? ''}</span>
 						<span class="cell-sub">{project.subtitle ?? ''}</span>
 						<span class="cell-arrow">↗</span>
@@ -489,7 +490,7 @@
 								{#if panelLoading}
 									<p class="loading">loading…</p>
 								{:else if panelHtml}
-									<div class="article-body in-panel" use:ditherImages use:imageScrollers use:lightbox use:lazyVideo use:videoPlayers use:modelViewers>{@html panelHtml}</div>
+									<div class="article-body in-panel" use:ditherImages use:imageScrollers use:lightbox use:lazyVideo use:videoPlayers use:modelViewers use:wildPage>{@html panelHtml}</div>
 								{/if}
 							</div>
 						</div>

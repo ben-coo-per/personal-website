@@ -3239,3 +3239,491 @@ html:has(.pigeon) {
 	visibility: visible;
 	margin-bottom: 24px;
 }
+
+/* ===================================================================
+   WILD: the page wears the game's look (wild.bencooper.xyz): its orange
+   field device, and the dark LCD everything in the game is read from.
+   Tokens from wild/app/src/wild/wild.css. Setting them on html re-skins
+   the site's header, footer and next-project card as well.
+   =================================================================== */
+
+html:has(.wild) {
+	--bg: #111a20;
+	--bg-2: #0c1318;
+	--bg-3: #17232b;
+	--ink: #d8f0b8;
+	--ink-2: #a9c59a;
+	--ink-3: #7d9a7a;
+	--rule: rgba(125, 154, 122, 0.25);
+	--rule-2: rgba(125, 154, 122, 0.45);
+	--amber: #f39237;
+	background-color: #111a20;
+}
+
+.wild {
+	--lcd: #111a20;
+	--hot: #f39237;
+	--case: #1a0d0a;
+	--wild-gutter: clamp(16px, 4vw, 48px);
+
+	position: relative;
+	overflow: clip;
+	background: var(--lcd);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 15px;
+	line-height: 1.6;
+	text-shadow: 0 0 6px rgba(190, 240, 160, 0.18);
+}
+
+/* Undo the prose-column defaults of .article-body inside the page. */
+.wild :where(p, h1, h2, h3, figure) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wild p {
+	font-size: inherit;
+	line-height: inherit;
+	color: var(--ink-2);
+}
+
+.article-body .wild a {
+	padding-bottom: 0;
+	border-bottom: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wild h2 {
+	margin: 0 0 14px;
+	font-family: var(--font-display);
+	font-size: clamp(34px, 4.4vw, 56px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0;
+	color: var(--ink);
+}
+
+/* ---------- the field device ---------- */
+
+.wild__hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+	/* the first screen to itself: nothing of the next section shows under it */
+	min-height: calc(100svh - 60px);
+	padding: clamp(20px, 3vw, 40px) var(--wild-gutter) clamp(40px, 6vw, 72px);
+	text-align: center;
+}
+
+.wild__device {
+	position: relative;
+	/* sized so the line and the button under it stay on the first screen */
+	width: min(100%, 640px, calc((100svh - 350px) * 1.72152));
+	min-width: min(100%, 420px);
+	aspect-ratio: 1.72152;
+	container-type: inline-size;
+	background: center / 100% 100% no-repeat;
+	filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+/* the screen, where make_device.py put it on the picture */
+.wild__lcd {
+	position: absolute;
+	left: 8.088%;
+	top: 13.924%;
+	width: 55.882%;
+	height: 68.354%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	overflow: hidden;
+	border-radius: 0.8cqw;
+	background: var(--lcd);
+	font-size: clamp(8px, 2.1cqw, 18px);
+	font-weight: 700;
+	line-height: 1.35;
+}
+.wild__lcd::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+		linear-gradient(155deg, rgba(255, 255, 255, 0.07), transparent 38%);
+	box-shadow:
+		inset 0.5em 0.6em 1.1em rgba(0, 0, 0, 0.65),
+		inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.wild__lcdtop,
+.wild-lab__top {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	padding: 0.55em 1em;
+	border-bottom: 1px solid var(--rule);
+	font-size: 0.78em;
+	font-weight: 700;
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+.wild__lcdtop {
+	align-self: stretch;
+}
+.wild__lcdtop b,
+.wild-lab__top b {
+	color: var(--ink);
+	letter-spacing: 0.18em;
+}
+.wild__lcdtop span:last-child,
+.wild-lab__top span:last-child {
+	margin-left: auto;
+}
+
+.wild__pips {
+	display: flex;
+	gap: 0.3em;
+}
+.wild__pips i {
+	width: 0.55em;
+	height: 0.55em;
+	background: var(--hot);
+}
+
+.wild .wild__title {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+.article-body .wild .wild__title video {
+	display: block;
+	width: 92%;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	object-fit: contain;
+	background: none;
+}
+
+.wild__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* the orange key at the middle of the pad plays the game */
+.wild__key {
+	position: absolute;
+	left: calc(81.618% - 4.412%);
+	top: calc(68.354% - 4.412% * 1.72152);
+	width: 8.824%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+}
+.wild__key:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+.wild__key:active {
+	background: rgba(0, 0, 0, 0.28);
+}
+
+.wild .wild__lede {
+	max-width: 34em;
+	font-size: clamp(16px, 1.6vw, 19px);
+	line-height: 1.55;
+	color: var(--ink);
+}
+
+.article-body .wild .wild__btn {
+	display: inline-flex;
+	align-items: center;
+	height: 52px;
+	padding: 0 26px;
+	border-radius: 8px;
+	background: var(--hot);
+	color: var(--case);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-shadow: none;
+	transition: filter 0.15s;
+}
+.article-body .wild .wild__btn:hover {
+	filter: brightness(1.12);
+}
+
+/* ---------- how it works ---------- */
+
+.wild__how {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+	grid-template-areas:
+		'mix lab'
+		'cells lab';
+	align-content: center;
+	gap: clamp(36px, 5vw, 72px) clamp(32px, 6vw, 96px);
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: clamp(40px, 6vw, 80px) var(--wild-gutter) clamp(64px, 9vw, 120px);
+}
+.wild__step--mix {
+	grid-area: mix;
+	align-self: end;
+}
+.wild__step--cells {
+	grid-area: cells;
+	align-self: start;
+}
+/* each step set off under a rule of its own */
+.wild__step {
+	padding-top: 28px;
+	border-top: 1px solid var(--rule-2);
+}
+.wild__lab {
+	grid-area: lab;
+	align-self: center;
+}
+
+/* the mix, on a screen of its own */
+.wild-lab {
+	position: relative;
+	border: 1px solid var(--rule-2);
+	border-radius: 10px;
+	background: var(--bg-2);
+	box-shadow:
+		inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+		inset 6px 8px 18px rgba(0, 0, 0, 0.45);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.wild-lab__stage {
+	display: grid;
+	grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+	padding: 14px 16px 6px;
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.wild-lab__stage:active {
+	cursor: grabbing;
+}
+
+.wild-lab__parents {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 2px;
+}
+
+.wild-lab__times {
+	text-align: center;
+	line-height: 1;
+	color: var(--ink-3);
+}
+
+.wild .wild-lab__body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+}
+.wild-lab__body canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	image-rendering: pixelated;
+}
+.wild .wild-lab__body figcaption {
+	margin: 0;
+	padding: 0;
+	font-family: inherit;
+	font-size: 11px;
+	font-style: normal;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--ink-3);
+}
+.wild .wild-lab__body--a figcaption,
+.wild-lab__a {
+	color: var(--ink);
+}
+.wild .wild-lab__body--b figcaption,
+.wild-lab__b {
+	color: var(--hot);
+}
+.wild .wild-lab__body--child figcaption {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.wild-lab__body--child b {
+	font-size: 18px;
+	letter-spacing: 0.14em;
+	color: var(--ink);
+}
+.wild-lab i {
+	font-style: normal;
+	font-variant-numeric: tabular-nums;
+}
+
+.wild-lab__traits {
+	display: flex;
+	flex-direction: column;
+	margin-top: 10px;
+	border-top: 1px solid var(--rule);
+}
+
+.wild-lab__trait {
+	display: grid;
+	grid-template-columns: 8.5em minmax(0, 1fr) 3em;
+	align-items: center;
+	gap: 14px;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--rule);
+}
+
+.wild-lab__name {
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.wild-lab__bar {
+	display: flex;
+	height: 20px;
+	font-size: 10px;
+	line-height: 20px;
+	text-shadow: none;
+}
+.wild-lab__bar i {
+	overflow: hidden;
+	color: var(--case);
+	background: left center / auto 100% repeat-x;
+	image-rendering: pixelated;
+}
+.wild-lab__bar b {
+	display: inline-block;
+	padding: 0 6px;
+	font-weight: inherit;
+}
+/* over a parent's skin the figure sits on a plate of the screen's own colour */
+.wild-lab__bar.skinned b {
+	background: var(--bg-2);
+	color: var(--ink);
+}
+.wild-lab__bar.skinned .wild-lab__b {
+	border-left: 2px solid var(--bg-2);
+}
+.wild-lab__bar .wild-lab__a {
+	background-color: var(--ink);
+}
+.wild-lab__bar .wild-lab__b {
+	flex: 1;
+	background-color: var(--hot);
+	text-align: right;
+}
+
+.wild-lab__value {
+	font-size: 20px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.wild-lab__keys {
+	display: flex;
+	gap: 8px;
+	padding: 12px 16px 14px;
+}
+.wild-lab__keys button {
+	flex: 1;
+	min-height: 44px;
+	border: 1px solid var(--rule-2);
+	border-radius: 7px;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-shadow: inherit;
+	cursor: pointer;
+}
+.wild-lab__keys button:hover:not(:disabled) {
+	border-color: var(--hot);
+	color: var(--hot);
+}
+.wild-lab__keys button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* ---------- the world ---------- */
+
+.wild__world {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 0 var(--wild-gutter) clamp(56px, 8vw, 104px);
+}
+.article-body .wild .wild__world .wild__btn {
+	display: flex;
+	width: fit-content;
+	margin: 40px auto 0;
+}
+
+/* in the storehouse panel the hero is a picture, not a first screen */
+.article-body.in-panel .wild__hero {
+	min-height: 0;
+}
+
+/* by the page's own width, so the storehouse panel gets the narrow layout too */
+@container article (max-width: 860px) {
+	.wild__how {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'mix'
+			'lab'
+			'cells';
+	}
+	.wild__step--mix,
+	.wild__step--cells {
+		align-self: auto;
+	}
+}
+
+@container article (max-width: 520px) {
+	.wild__hero {
+		padding-left: 6px;
+		padding-right: 6px;
+	}
+	.wild .wild__lede {
+		padding: 0 12px;
+	}
+	.wild-lab__trait {
+		grid-template-columns: 6.5em minmax(0, 1fr) 3em;
+		gap: 10px;
+		padding: 10px 12px;
+	}
+	.wild-lab__keys {
+		padding: 12px;
+	}
+}
